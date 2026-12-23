@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elcobd-frontend",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  // `next build` exports every page to `out` as static files.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

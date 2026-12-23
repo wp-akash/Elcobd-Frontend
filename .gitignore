@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+.wrangler/
 build/
 *.tsbuildinfo
 next-env.d.ts
