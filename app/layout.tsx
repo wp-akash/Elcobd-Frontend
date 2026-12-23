@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import FloatingActions from "@/components/FloatingActions";
 import Footer from "@/components/Footer";
+import Loader from "@/components/Loader";
 import MotionProvider from "@/components/MotionProvider";
 import Navbar from "@/components/Navbar";
 import { site } from "@/data/siteData";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <Loader />
         <MotionProvider>
           <Navbar />
           <main id="main" className="flex-1">

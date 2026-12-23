@@ -150,7 +150,7 @@ export default function ContactForm() {
       </div>
       {status === "error" && (
         <p role="alert" className="text-red-700 sm:col-span-2">
-          Your message could not be sent. Please try again, or email us at {contact.email}.
+          Your message could not be sent. Please try again, or email us at {contact.emails[0]}.
         </p>
       )}
       <div className="sm:col-span-2">

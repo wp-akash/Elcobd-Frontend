@@ -3,6 +3,7 @@ import { ArrowUpRight, Clock, Mail, MapPin, Phone, type LucideIcon } from "lucid
 import BrandIcon from "@/components/BrandIcon";
 import { IconBadge } from "@/components/Cards";
 import ContactForm from "@/components/ContactForm";
+import EmailLink from "@/components/EmailLink";
 import PageHero from "@/components/PageHero";
 import SectionHeader from "@/components/SectionHeader";
 import { contact } from "@/data/siteData";
@@ -13,30 +14,28 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-// Lets a long address break before the @ on narrow screens.
-const [emailName, emailDomain] = contact.email.split("@");
-
 const linkClass = "underline-offset-4 transition-colors hover:text-steel hover:underline";
 
 const details: { title: string; icon: LucideIcon; content: React.ReactNode }[] = [
   {
     title: "Phone",
     icon: Phone,
-    content: (
-      <a href={contact.phoneHref} className={linkClass}>
-        {contact.phone}
-      </a>
-    ),
+    content: contact.phones.map(({ label, href }) => (
+      <span key={href} className="block">
+        <a href={href} className={linkClass}>
+          {label}
+        </a>
+      </span>
+    )),
   },
   {
     title: "Email",
     icon: Mail,
-    content: (
-      <a href={`mailto:${contact.email}`} className={linkClass}>
-        {emailName}
-        <wbr />@{emailDomain}
-      </a>
-    ),
+    content: contact.emails.map((email) => (
+      <span key={email} className="block">
+        <EmailLink email={email} className={linkClass} />
+      </span>
+    )),
   },
   { title: "Office", icon: MapPin, content: contact.address },
   {

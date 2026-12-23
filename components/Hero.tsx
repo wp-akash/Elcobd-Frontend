@@ -17,6 +17,27 @@ export default function Hero() {
           className="object-cover object-[54%_center]"
         />
       </div>
+      {/* Brightening turns each sky white, and multiply then drops it, leaving only the jet and the soldiers. */}
+      <div className="absolute top-[11%] right-[13%] -z-20 aspect-3/2 w-[33%] mix-blend-multiply max-sm:top-[9%] max-sm:right-[2%] max-sm:w-[60%]">
+        <Image
+          src={images.heroAirForce}
+          alt=""
+          fill
+          loading="eager"
+          sizes="(min-width: 640px) 33vw, 60vw"
+          className="object-contain brightness-[1.7] grayscale"
+        />
+      </div>
+      <div className="absolute right-[-12%] bottom-0 -z-20 aspect-3/2 h-[56%] mask-l-from-60% mix-blend-multiply max-lg:h-[36%] max-sm:right-[-25%] max-sm:h-[27%]">
+        <Image
+          src={images.heroArmy}
+          alt=""
+          fill
+          loading="eager"
+          sizes="(min-width: 640px) 60vw, 110vw"
+          className="object-cover brightness-[5] grayscale"
+        />
+      </div>
       <div
         className="absolute inset-0 -z-10 bg-linear-to-b from-navy/85 via-navy/60 via-60% to-navy/10"
         aria-hidden="true"

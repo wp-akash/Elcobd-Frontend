@@ -5,10 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Mail, Menu, Phone, X } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
+import EmailLink from "@/components/EmailLink";
 import Logo from "@/components/Logo";
 import { contact, navigation, socialLinks } from "@/data/siteData";
-
-const [emailName, emailDomain] = contact.email.split("@");
 
 /**
  * Menu button and off-canvas panel for small screens. The native dialog keeps
@@ -97,17 +96,24 @@ export default function MobileMenu() {
             </nav>
 
             <div className="border-t border-line px-6 pt-5 pb-6">
-              <a href={contact.phoneHref} className="flex min-h-11 items-center gap-3">
-                <Phone className="size-5 shrink-0 text-steel" aria-hidden="true" />
-                {contact.phone}
-              </a>
-              <a href={`mailto:${contact.email}`} className="flex min-h-11 items-center gap-3">
-                <Mail className="size-5 shrink-0 text-steel" aria-hidden="true" />
-                <span>
-                  {emailName}
-                  <wbr />@{emailDomain}
-                </span>
-              </a>
+              <div className="flex gap-3">
+                <Phone className="mt-2.5 size-5 shrink-0 text-steel" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  {contact.phones.map(({ label, href }) => (
+                    <a key={href} href={href} className="block py-2">
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <Mail className="mt-2.5 size-5 shrink-0 text-steel" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  {contact.emails.map((email) => (
+                    <EmailLink key={email} email={email} className="block py-2" />
+                  ))}
+                </div>
+              </div>
               <Link href="/contact" onClick={close} className="mt-4 btn w-full bg-brand text-white">
                 Get in touch
               </Link>

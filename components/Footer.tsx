@@ -1,18 +1,17 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
+import EmailLink from "@/components/EmailLink";
 import Logo from "@/components/Logo";
 import { contact, navigation, site, socialLinks } from "@/data/siteData";
 
 const headingClass = "label text-white/70";
 const linkClass = "text-white/85 transition-colors hover:text-steel-light";
 
-const [emailName, emailDomain] = contact.email.split("@");
-
 export default function Footer() {
   return (
     <footer className="bg-navy text-white">
-      <div className="container-page grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:py-16">
+      <div className="container-page grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_auto] lg:py-16">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo inverted />
           <p className="mt-7 font-display text-2xl font-semibold uppercase">{site.tagline}</p>
@@ -52,21 +51,30 @@ export default function Footer() {
           <ul className="mt-5 space-y-4">
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-5 shrink-0 text-steel-light" aria-hidden="true" />
-              <a href={`mailto:${contact.email}`} className={linkClass}>
-                {emailName}
-                <wbr />@{emailDomain}
-              </a>
+              <div className="flex flex-col items-start gap-1">
+                {contact.emails.map((email) => (
+                  <EmailLink key={email} email={email} className={linkClass} />
+                ))}
+              </div>
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-5 shrink-0 text-steel-light" aria-hidden="true" />
-              <a href={contact.phoneHref} className={linkClass}>
-                {contact.phone}
-              </a>
+              <div className="flex flex-col items-start gap-1">
+                {contact.phones.map(({ label, href }) => (
+                  <a key={href} href={href} className={linkClass}>
+                    {label}
+                  </a>
+                ))}
+              </div>
             </li>
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-5 shrink-0 text-steel-light" aria-hidden="true" />
               <a href={contact.mapLinkUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                {contact.address}
+                {contact.addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </a>
             </li>
           </ul>

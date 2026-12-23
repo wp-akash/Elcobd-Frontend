@@ -45,8 +45,8 @@ export const site = {
   tagline: "Trusted to deliver excellence.",
   description:
     "Bangladesh-based international trading and procurement company supplying the Armed Forces and Law Enforcement Agencies.",
-  // PLACEHOLDER: set NEXT_PUBLIC_SITE_URL to the live domain when deploying.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Set NEXT_PUBLIC_SITE_URL to use another domain, such as a staging site.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.elcobd.net",
 };
 
 // PLACEHOLDER: put the PDF in /public and set this to its path, such as
@@ -64,13 +64,20 @@ export const navigation: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+// The footer shows each part on its own line.
+const addressLines = ["House: 500 (4th Floor), Road: 34, Mohakhali DOHS,", "Dhaka-1206, Bangladesh."];
+
 export const contact = {
-  address: "House: 500, Road: 34, Mohakhali DOHS, Dhaka-1206. Bangladesh.",
-  phone: "+88 01711 007649",
-  phoneHref: "tel:+8801711007649",
+  addressLines,
+  address: addressLines.join(" "),
+  phones: [
+    { label: "+880 1601 441129", href: "tel:+8801601441129" },
+    { label: "+880 2 9836565", href: "tel:+88029836565" },
+  ],
   // Country code + number, digits only. The text is pre-filled in the chat.
-  whatsappHref: `https://wa.me/8801711007649?text=${encodeURIComponent("Hello Elco Trade, I would like to make an enquiry.")}`,
-  email: "elcotradeint.info@gmail.com",
+  whatsappHref: `https://wa.me/8801601441129?text=${encodeURIComponent("Hello Elco Trade, I would like to make an enquiry.")}`,
+  // The first address is the main one.
+  emails: ["info@elcobd.net", "elcotradeint.info@gmail.com"],
   // PLACEHOLDER: confirm the real opening hours.
   hours: ["Sun – Thu: 9:00 – 18:00", "Fri – Sat: Closed"],
   // Position of House 500, Road 34, Mohakhali DOHS.
@@ -94,6 +101,9 @@ export const socialLinks: { name: BrandName; label: string; href: string }[] = [
 
 export const images = {
   hero: unsplash("1719553946838-1190abdeee92", 3840),
+  // Layered over the ship in the hero. Both need a dark subject on a plain, lighter sky.
+  heroArmy: unsplash("1661614100971-ce3b3335138d", 2000),
+  heroAirForce: unsplash("1759610900660-b86f99e57c10", 2000),
   about: {
     src: unsplash("1613690399151-65ea69478674", 3840),
     alt: "Aerial view of a loaded container ship crossing a deep blue sea",
