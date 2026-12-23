@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: oklch(21% 0.075 264);
+  --color-navy-light: oklch(27% 0.08 264);
+  --color-steel: oklch(50% 0.16 256);
+  --color-steel-light: oklch(76% 0.1 252);
+  --color-surface: oklch(97.5% 0.006 250);
+  --color-line: oklch(90% 0.012 255);
+  --color-muted: oklch(46% 0.025 258);
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-rise: rise 0.9s var(--ease-smooth) both;
+  --shadow-panel: 0 24px 60px -30px oklch(21% 0.075 264 / 0.45);
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  /* Keep the page still while the menu is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-[-0.01em] text-balance uppercase;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-steel-light;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-[85%];
+}
+
+/* Menu, button and link text. */
+@utility label {
+  @apply font-display text-base font-semibold tracking-[0.1em] uppercase;
+}
+
+/* Shared button shape; combine with bg-brand or another background. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-4 text-center font-display text-sm font-semibold tracking-[0.2em] whitespace-nowrap uppercase transition duration-200 max-[374px]:px-4 max-[374px]:tracking-[0.1em] sm:px-7;
+}
+
+@utility bg-brand {
+  background-image: linear-gradient(135deg, oklch(56% 0.13 254), var(--color-navy));
+}
+
+@utility section {
+  @apply py-20 lg:py-28;
+}
+
+/* Dialog that slides in from the right, with a dimmed page behind it. */
+@utility offcanvas {
+  translate: 100% 0;
+  transition:
+    translate 0.4s var(--ease-smooth),
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+
+  &::backdrop {
+    background-color: oklch(21% 0.075 264 / 0.6);
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      overlay 0.4s allow-discrete,
+      display 0.4s allow-discrete;
+  }
+
+  &[open] {
+    translate: 0 0;
+
+    &::backdrop {
+      opacity: 1;
+    }
+  }
+
+  @starting-style {
+    &[open] {
+      translate: 100% 0;
+    }
+
+    &[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::backdrop {
+      transition: none;
+    }
+  }
+}
