@@ -539,7 +539,10 @@ export const clients: Client[] = [
 
 export type Testimonial = { quote: string; name: string; role: string };
 
-/* PLACEHOLDER: replace with genuine, approved client feedback before launch. */
+/* Set to true to show the client feedback section on the Our Clients page. */
+export const showTestimonials: boolean = false;
+
+/* PLACEHOLDER: replace with genuine, approved client feedback before showing it. */
 export const testimonials: Testimonial[] = [
   {
     quote: "Sample testimonial. Add a short comment here about how the team handled a requirement.",

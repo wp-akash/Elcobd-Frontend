@@ -4,7 +4,7 @@ import CtaBanner from "@/components/CtaBanner";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
-import { clients, industries, testimonials } from "@/data/siteData";
+import { clients, industries, showTestimonials, testimonials } from "@/data/siteData";
 
 export const metadata: Metadata = {
   title: "Our Clients",
@@ -37,20 +37,22 @@ export default function ClientsPage() {
         </div>
       </section>
 
-      <section className="section bg-surface">
-        <div className="container-page">
-          <SectionHeader title="Client feedback" />
-          <ul className="mt-12 grid gap-6 lg:grid-cols-3">
-            {testimonials.map((testimonial) => (
-              <li key={testimonial.quote}>
-                <TestimonialCard {...testimonial} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {showTestimonials && (
+        <section className="section bg-surface">
+          <div className="container-page">
+            <SectionHeader title="Client feedback" />
+            <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+              {testimonials.map((testimonial) => (
+                <li key={testimonial.quote}>
+                  <TestimonialCard {...testimonial} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
-      <section className="section">
+      <section className={showTestimonials ? "section" : "pb-20 lg:pb-28"}>
         <div className="container-page">
           <SectionHeader title="Industries served" />
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
