@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { companyProfileUrl } from "@/data/siteData";
 
 const variants = {
@@ -26,19 +26,18 @@ export function ButtonLink({ href, children, variant = "primary" }: ButtonLinkPr
   );
 }
 
-/** Downloads the company profile PDF once its path is set in siteData. */
+/** Opens the company profile PDF in a new tab. */
 export function ProfileButton({ children, variant = "primary" }: Omit<ButtonLinkProps, "href">) {
   return (
     <a
       href={companyProfileUrl}
-      download={companyProfileUrl === "#" ? undefined : true}
+      target="_blank"
+      rel="noopener"
       className={`group btn ${variants[variant]}`}
     >
       {children}
-      <Download
-        className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
-        aria-hidden="true"
-      />
+      <span className="sr-only">(PDF, opens in a new tab)</span>
+      <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
     </a>
   );
 }

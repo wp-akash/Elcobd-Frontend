@@ -7,31 +7,29 @@ import { principalCountries } from "@/data/siteData";
 export default function Principals() {
   return (
     <section className="section bg-surface">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16 xl:gap-20">
-        <div>
-          <SectionHeader
-            title="Our global principals"
-            description={`We work with manufacturers from ${principalCountries.length} countries and act as their local contact in Bangladesh.`}
-          />
-          <div className="mt-8">
-            <ButtonLink href="/contact">Partner with us</ButtonLink>
-          </div>
-        </div>
-        <Reveal>
-          <ul className="grid grid-cols-3 gap-3 sm:gap-4">
+      <div className="container-page">
+        <SectionHeader
+          title="Our global principals"
+          description={`We work with manufacturers from ${principalCountries.length} countries and act as their local contact in Bangladesh.`}
+          action={<ButtonLink href="/contact">Partner with us</ButtonLink>}
+        />
+        <Reveal className="mt-12">
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-5 xl:grid-cols-10">
             {principalCountries.map(({ name, flag }) => (
               <li
                 key={name}
-                className="group flex flex-col items-center gap-3 rounded-2xl bg-white px-2 py-5 text-center transition-shadow duration-300 hover:shadow-panel xl:flex-row xl:gap-5 xl:p-6 xl:text-left"
+                className="group flex flex-col items-center gap-3 rounded-2xl bg-white px-2 py-4 text-center transition-shadow duration-300 hover:shadow-panel sm:py-5"
               >
                 <Image
                   src={flag}
                   alt=""
                   width={60}
                   height={40}
-                  className="h-8 w-12 shrink-0 rounded-sm ring-1 ring-navy/10 transition-transform duration-500 ease-smooth group-hover:scale-110 motion-reduce:transition-none sm:h-10 sm:w-15"
+                  className="h-8 w-12 shrink-0 rounded-sm object-cover ring-1 ring-navy/10 transition-transform duration-500 ease-smooth group-hover:scale-110 motion-reduce:transition-none sm:h-10 sm:w-15"
                 />
-                <span className="font-display text-base leading-tight font-semibold uppercase sm:text-xl">{name}</span>
+                <span className="flex grow items-center font-display text-sm leading-tight font-semibold uppercase sm:text-base xl:text-sm">
+                  {name}
+                </span>
               </li>
             ))}
           </ul>

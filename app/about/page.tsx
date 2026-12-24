@@ -36,7 +36,7 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="mt-8">
-              <ProfileButton>Download Company Profile</ProfileButton>
+              <ProfileButton>Company Profile</ProfileButton>
             </div>
           </Reveal>
           <ParallaxImage

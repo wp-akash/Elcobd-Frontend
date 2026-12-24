@@ -8,8 +8,8 @@ export default function WhyChooseUs() {
   return (
     <section className="section container-page grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16 xl:gap-20">
       <ParallaxImage
-        src={images.support.src}
-        alt={images.support.alt}
+        src={images.partnership.src}
+        alt={images.partnership.alt}
         sizes="(min-width: 1024px) 60vw, 130vw"
         className="aspect-4/3 lg:aspect-auto"
       />

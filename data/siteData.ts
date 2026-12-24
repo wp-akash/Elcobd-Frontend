@@ -49,9 +49,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.elcobd.net",
 };
 
-// PLACEHOLDER: put the PDF in /public and set this to its path, such as
-// "/company-profile.pdf". Every company profile button uses it.
-export const companyProfileUrl: string = "#";
+// PDF in /public. Every company profile button opens it.
+export const companyProfileUrl = "/elcobd_company_profile.pdf";
 
 export type NavItem = { label: string; href: string };
 
@@ -86,11 +85,11 @@ export const contact = {
   mapLinkUrl: "https://www.google.com/maps/search/?api=1&query=23.7780656%2C90.3942957",
 };
 
-// PLACEHOLDER: replace the Facebook, LinkedIn and YouTube links with the company's
+// PLACEHOLDER: replace the Facebook and YouTube links with the company's
 // own pages, or delete the lines that are not needed.
 export const socialLinks: { name: BrandName; label: string; href: string }[] = [
   { name: "facebook", label: "Facebook", href: "https://www.facebook.com/" },
-  { name: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { name: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/elco-trade-international" },
   { name: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
   { name: "whatsapp", label: "WhatsApp", href: contact.whatsappHref },
 ];
@@ -112,12 +111,12 @@ export const images = {
     src: unsplash("1605745341112-85968b19335b", 2000),
     alt: "Loaded container ship at sea",
   },
-  support: {
-    src: unsplash("1485310818226-f01c4269687f", 2000),
-    alt: "Technician inspecting the underside of an aircraft wing",
+  partnership: {
+    src: unsplash("1672380135241-c024f7fbfa13", 2000),
+    alt: "Business partners in suits shaking hands over documents",
   },
-  // Portrait photo in /public. Set to null to show a neutral placeholder.
-  ceoPortrait: "/ceo-portrait.jpg" as string | null,
+  // PLACEHOLDER: avatar in /public. Swap for a CEO photo, or set to null to show a neutral placeholder.
+  ceoPortrait: "/ceo-avatar.svg" as string | null,
 };
 
 /* ------------------------------------------------------------------ */
@@ -161,13 +160,70 @@ export const heroHighlights: Feature[] = [
   },
 ];
 
+/* Flags are 3:2 SVG files in /public/flags. */
+export const principalCountries = [
+  /* North America */
+  { name: "USA", flag: "/flags/usa.svg" },
+  { name: "Canada", flag: "/flags/canada.svg" },
+  /* Europe */
+  { name: "Albania", flag: "/flags/albania.svg" },
+  { name: "Andorra", flag: "/flags/andorra.svg" },
+  { name: "Austria", flag: "/flags/austria.svg" },
+  { name: "Belarus", flag: "/flags/belarus.svg" },
+  { name: "Belgium", flag: "/flags/belgium.svg" },
+  { name: "Bosnia and Herzegovina", flag: "/flags/bosnia-and-herzegovina.svg" },
+  { name: "Bulgaria", flag: "/flags/bulgaria.svg" },
+  { name: "Croatia", flag: "/flags/croatia.svg" },
+  { name: "Cyprus", flag: "/flags/cyprus.svg" },
+  { name: "Czechia", flag: "/flags/czechia.svg" },
+  { name: "Denmark", flag: "/flags/denmark.svg" },
+  { name: "Estonia", flag: "/flags/estonia.svg" },
+  { name: "Finland", flag: "/flags/finland.svg" },
+  { name: "France", flag: "/flags/france.svg" },
+  { name: "Germany", flag: "/flags/germany.svg" },
+  { name: "Greece", flag: "/flags/greece.svg" },
+  { name: "Hungary", flag: "/flags/hungary.svg" },
+  { name: "Iceland", flag: "/flags/iceland.svg" },
+  { name: "Ireland", flag: "/flags/ireland.svg" },
+  { name: "Italy", flag: "/flags/italy.svg" },
+  { name: "Kosovo", flag: "/flags/kosovo.svg" },
+  { name: "Latvia", flag: "/flags/latvia.svg" },
+  { name: "Liechtenstein", flag: "/flags/liechtenstein.svg" },
+  { name: "Lithuania", flag: "/flags/lithuania.svg" },
+  { name: "Luxembourg", flag: "/flags/luxembourg.svg" },
+  { name: "Malta", flag: "/flags/malta.svg" },
+  { name: "Moldova", flag: "/flags/moldova.svg" },
+  { name: "Monaco", flag: "/flags/monaco.svg" },
+  { name: "Montenegro", flag: "/flags/montenegro.svg" },
+  { name: "Netherlands", flag: "/flags/netherlands.svg" },
+  { name: "North Macedonia", flag: "/flags/north-macedonia.svg" },
+  { name: "Norway", flag: "/flags/norway.svg" },
+  { name: "Poland", flag: "/flags/poland.svg" },
+  { name: "Portugal", flag: "/flags/portugal.svg" },
+  { name: "Romania", flag: "/flags/romania.svg" },
+  { name: "Russia", flag: "/flags/russia.svg" },
+  { name: "San Marino", flag: "/flags/san-marino.svg" },
+  { name: "Serbia", flag: "/flags/serbia.svg" },
+  { name: "Slovakia", flag: "/flags/slovakia.svg" },
+  { name: "Slovenia", flag: "/flags/slovenia.svg" },
+  { name: "Spain", flag: "/flags/spain.svg" },
+  { name: "Sweden", flag: "/flags/sweden.svg" },
+  { name: "Switzerland", flag: "/flags/switzerland.svg" },
+  { name: "Ukraine", flag: "/flags/ukraine.svg" },
+  { name: "United Kingdom", flag: "/flags/united-kingdom.svg" },
+  { name: "Vatican City", flag: "/flags/vatican-city.svg" },
+  /* Rest of the world */
+  { name: "Singapore", flag: "/flags/singapore.svg" },
+  { name: "UAE", flag: "/flags/uae.svg" },
+];
+
 export type Stat = { value: number; suffix?: string; label: string };
 
 export const stats: Stat[] = [
   { value: 10, suffix: "+", label: "Years of experience" },
   { value: 22, label: "Client organisations" },
   { value: 12, label: "Business areas" },
-  { value: 9, label: "Principal countries" },
+  { value: principalCountries.length, label: "Principal countries" },
 ];
 
 export const overview = {
@@ -220,7 +276,7 @@ export const strengths: Feature[] = [
   },
   {
     title: "Global principals",
-    description: "Working relationships with manufacturers across nine countries on three continents.",
+    description: `Working relationships with manufacturers across ${principalCountries.length} countries on three continents.`,
     icon: Waypoints,
   },
   {
@@ -243,19 +299,6 @@ export const strengths: Feature[] = [
     description: "We plan for the full service life of the equipment, not only the sale.",
     icon: Users,
   },
-];
-
-/* Flags are 3:2 SVG files in /public/flags. */
-export const principalCountries = [
-  { name: "Austria", flag: "/flags/austria.svg" },
-  { name: "Sweden", flag: "/flags/sweden.svg" },
-  { name: "UAE", flag: "/flags/uae.svg" },
-  { name: "India", flag: "/flags/india.svg" },
-  { name: "United Kingdom", flag: "/flags/united-kingdom.svg" },
-  { name: "Canada", flag: "/flags/canada.svg" },
-  { name: "France", flag: "/flags/france.svg" },
-  { name: "Hungary", flag: "/flags/hungary.svg" },
-  { name: "Singapore", flag: "/flags/singapore.svg" },
 ];
 
 /* PLACEHOLDER: functional teams, ready to be swapped for named people. */
