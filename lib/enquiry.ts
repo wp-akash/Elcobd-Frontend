@@ -22,9 +22,11 @@ export function validateEnquiry(values: Enquiry): EnquiryErrors {
   return errors;
 }
 
-const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+// These three are public by design: the browser sends them with every enquiry.
+// Never put the EmailJS private key here.
+const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_k2mu0a7";
+const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_pdkrycb";
+const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "1kWxITTh8aT0wdrK2";
 
 /** True until EmailJS is configured; nothing is sent in demo mode. */
 export const isDemoMode = !serviceId || !templateId || !publicKey;
