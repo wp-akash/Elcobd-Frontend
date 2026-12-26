@@ -1,3 +1,5 @@
+import { getVisitorDetails } from "@/lib/visitor";
+
 export const enquiryFields = ["name", "email", "phone", "subject", "message"] as const;
 
 export type EnquiryField = (typeof enquiryFields)[number];
@@ -20,21 +22,29 @@ export function validateEnquiry(values: Enquiry): EnquiryErrors {
   return errors;
 }
 
-const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-/** True until a form endpoint is configured; nothing is sent in demo mode. */
-export const isDemoMode = !endpoint;
+/** True until EmailJS is configured; nothing is sent in demo mode. */
+export const isDemoMode = !serviceId || !templateId || !publicKey;
 
 /**
- * Posts the enquiry as JSON to NEXT_PUBLIC_CONTACT_ENDPOINT, which can be your
- * own API route or a form service such as Formspree.
+ * Sends the enquiry by email through EmailJS. The email layout is kept in
+ * emails/enquiry-template.html and has to be pasted into the EmailJS dashboard.
  */
 export async function sendEnquiry(values: Enquiry): Promise<void> {
-  if (!endpoint) return;
-  const response = await fetch(endpoint, {
+  if (isDemoMode) return;
+  const visitor = await getVisitorDetails();
+  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(values),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: serviceId,
+      template_id: templateId,
+      user_id: publicKey,
+      template_params: { ...values, ...visitor },
+    }),
   });
   if (!response.ok) throw new Error(`Enquiry failed with status ${response.status}`);
 }
