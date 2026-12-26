@@ -24,7 +24,7 @@ export function validateEnquiry(values: Enquiry): EnquiryErrors {
 
 // These three are public by design: the browser sends them with every enquiry.
 // Never put the EmailJS private key here.
-const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_k2mu0a7";
+const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_h0asc5x";
 const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_pdkrycb";
 const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "1kWxITTh8aT0wdrK2";
 

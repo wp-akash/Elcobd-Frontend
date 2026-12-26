@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ButtonLink, ProfileButton } from "@/components/Button";
-import { FeatureCard, IconBadge } from "@/components/Cards";
-import CeoPortrait from "@/components/CeoPortrait";
+import { ProfileButton } from "@/components/Button";
+import { FeatureCard } from "@/components/Cards";
 import CtaBanner from "@/components/CtaBanner";
 import ParallaxImage from "@/components/ParallaxImage";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
-import { ceo, coreValues, images, missionVision, principalCountries, story, strengths, team } from "@/data/siteData";
+import { coreValues, images, missionVision, principalCountries, story, strengths } from "@/data/siteData";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -91,33 +90,6 @@ export default function AboutPage() {
                 <li key={name} className="flex items-center gap-3 rounded-full px-5 py-2.5 font-medium ring-1 ring-line ring-inset">
                   <Image src={flag} alt="" width={24} height={16} className="h-4 w-6 rounded-xs ring-1 ring-navy/10" />
                   {name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section mb-20 bg-surface lg:mb-28">
-        <div className="container-page">
-          <SectionHeader title="Leadership and team" />
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-            <article className="flex flex-col gap-6 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
-              <CeoPortrait sizes="12rem" className="aspect-square w-48 shrink-0 rounded-3xl" />
-              <div>
-                <h3 className="text-2xl">{ceo.name}</h3>
-                <p className="mt-1 mb-4 text-muted">{ceo.designation}</p>
-                <ButtonLink href="/message-from-ceo">Read the message</ButtonLink>
-              </div>
-            </article>
-            <ul className="divide-y divide-line border-y border-line">
-              {team.map(({ title, description, icon }) => (
-                <li key={title} className="flex items-center gap-5 py-5">
-                  <IconBadge icon={icon} />
-                  <div>
-                    <h3 className="text-xl">{title}</h3>
-                    <p className="text-muted">{description}</p>
-                  </div>
                 </li>
               ))}
             </ul>

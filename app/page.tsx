@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
-import CeoPortrait from "@/components/CeoPortrait";
 import CtaBanner from "@/components/CtaBanner";
 import Hero from "@/components/Hero";
 import HeroHighlights from "@/components/HeroHighlights";
@@ -100,18 +99,16 @@ export default function HomePage() {
       </section> */}
 
       <section className="section container-page">
-        <Reveal className="grid items-center gap-10 md:grid-cols-[1fr_2fr] lg:gap-20">
-          <CeoPortrait
-            sizes="(min-width: 768px) 33vw, 100vw"
-            className="aspect-square w-full max-w-xs rounded-3xl md:max-w-none"
-          />
+        <Reveal className="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
             <h2 className="label text-steel">Message from CEO</h2>
-            <blockquote className="mt-5 font-display text-3xl leading-tight font-semibold text-balance uppercase lg:text-4xl">
+            <p className="mt-5 font-display text-2xl font-semibold uppercase">{ceo.name}</p>
+            <p className="mt-1 text-muted">{ceo.designation}</p>
+          </div>
+          <div>
+            <blockquote className="mb-8 font-display text-3xl leading-tight font-semibold text-balance uppercase lg:text-4xl">
               “{ceo.quote}”
             </blockquote>
-            <p className="mt-8 font-medium">{ceo.name}</p>
-            <p className="mb-8 text-muted">{ceo.designation}</p>
             <ButtonLink href="/message-from-ceo">Read the message</ButtonLink>
           </div>
         </Reveal>

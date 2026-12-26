@@ -50,7 +50,7 @@ export const site = {
 };
 
 // PDF in /public. Every company profile button opens it.
-export const companyProfileUrl = "/elcobd_company_profile.pdf";
+export const companyProfileUrl = "/ELCO_Corporate_Profile.pdf";
 
 export type NavItem = { label: string; href: string };
 
@@ -115,8 +115,6 @@ export const images = {
     src: unsplash("1672380135241-c024f7fbfa13", 2000),
     alt: "Business partners in suits shaking hands over documents",
   },
-  // PLACEHOLDER: avatar in /public. Swap for a CEO photo, or set to null to show a neutral placeholder.
-  ceoPortrait: "/ceo-avatar.svg" as string | null,
 };
 
 /* ------------------------------------------------------------------ */
@@ -143,19 +141,19 @@ export const heroHighlights: Feature[] = [
   {
     title: "Trusted",
     description:
-      "Enlisted supplier of DGDP, Bangladesh Police, Coast Guard and BGB with compliant, transparent procurement processes.",
+      "An enlisted supplier to DGDP, Bangladesh Police, Bangladesh Coast Guard and Border Guard Bangladesh, supporting the Government of Bangladesh and public-sector institutions through compliant, transparent procurement practices.",
     icon: ShieldCheck,
   },
   {
     title: "To Deliver",
     description:
-      "Representing renowned manufacturers across Europe, the Middle East, Asia and North America for end-to-end sourcing.",
+      "Representing established manufacturers across Europe, the Middle East, Asia and North America, with coordinated, end-to-end sourcing support.",
     icon: Earth,
   },
   {
     title: "Excellence",
     description:
-      "A 10+ year pool of defence professionals with deep knowledge of the Bangladesh defence landscape.",
+      "A team of professionals with more than a decade of sector experience and in-depth knowledge of Bangladesh's defence and security landscape.",
     icon: Handshake,
   },
 ];
@@ -166,43 +164,24 @@ export const principalCountries = [
   { name: "USA", flag: "/flags/usa.svg" },
   { name: "Canada", flag: "/flags/canada.svg" },
   /* Europe */
-  { name: "Albania", flag: "/flags/albania.svg" },
-  { name: "Andorra", flag: "/flags/andorra.svg" },
   { name: "Austria", flag: "/flags/austria.svg" },
-  { name: "Belarus", flag: "/flags/belarus.svg" },
   { name: "Belgium", flag: "/flags/belgium.svg" },
   { name: "Bosnia and Herzegovina", flag: "/flags/bosnia-and-herzegovina.svg" },
   { name: "Bulgaria", flag: "/flags/bulgaria.svg" },
   { name: "Croatia", flag: "/flags/croatia.svg" },
-  { name: "Cyprus", flag: "/flags/cyprus.svg" },
   { name: "Czechia", flag: "/flags/czechia.svg" },
-  { name: "Denmark", flag: "/flags/denmark.svg" },
-  { name: "Estonia", flag: "/flags/estonia.svg" },
   { name: "Finland", flag: "/flags/finland.svg" },
   { name: "France", flag: "/flags/france.svg" },
   { name: "Germany", flag: "/flags/germany.svg" },
   { name: "Greece", flag: "/flags/greece.svg" },
   { name: "Hungary", flag: "/flags/hungary.svg" },
-  { name: "Iceland", flag: "/flags/iceland.svg" },
   { name: "Ireland", flag: "/flags/ireland.svg" },
   { name: "Italy", flag: "/flags/italy.svg" },
-  { name: "Kosovo", flag: "/flags/kosovo.svg" },
-  { name: "Latvia", flag: "/flags/latvia.svg" },
-  { name: "Liechtenstein", flag: "/flags/liechtenstein.svg" },
-  { name: "Lithuania", flag: "/flags/lithuania.svg" },
-  { name: "Luxembourg", flag: "/flags/luxembourg.svg" },
-  { name: "Malta", flag: "/flags/malta.svg" },
-  { name: "Moldova", flag: "/flags/moldova.svg" },
-  { name: "Monaco", flag: "/flags/monaco.svg" },
-  { name: "Montenegro", flag: "/flags/montenegro.svg" },
   { name: "Netherlands", flag: "/flags/netherlands.svg" },
-  { name: "North Macedonia", flag: "/flags/north-macedonia.svg" },
   { name: "Norway", flag: "/flags/norway.svg" },
   { name: "Poland", flag: "/flags/poland.svg" },
   { name: "Portugal", flag: "/flags/portugal.svg" },
   { name: "Romania", flag: "/flags/romania.svg" },
-  { name: "Russia", flag: "/flags/russia.svg" },
-  { name: "San Marino", flag: "/flags/san-marino.svg" },
   { name: "Serbia", flag: "/flags/serbia.svg" },
   { name: "Slovakia", flag: "/flags/slovakia.svg" },
   { name: "Slovenia", flag: "/flags/slovenia.svg" },
@@ -211,7 +190,6 @@ export const principalCountries = [
   { name: "Switzerland", flag: "/flags/switzerland.svg" },
   { name: "Ukraine", flag: "/flags/ukraine.svg" },
   { name: "United Kingdom", flag: "/flags/united-kingdom.svg" },
-  { name: "Vatican City", flag: "/flags/vatican-city.svg" },
   /* Rest of the world */
   { name: "Singapore", flag: "/flags/singapore.svg" },
   { name: "UAE", flag: "/flags/uae.svg" },
@@ -241,9 +219,8 @@ export const overview = {
 export const story = {
   title: "Built around the customer's requirement",
   paragraphs: [
-    "ELCO Trade International is a Dhaka-based trading and procurement company focused on the defence and security sector.",
-    "We are an enlisted supplier to the Directorate General of Defence Purchase, Bangladesh Police, Bangladesh Coast Guard and Border Guard Bangladesh, and we act locally for manufacturers based overseas.",
-    "Our people combine commercial experience with practical knowledge of how defence procurement works in Bangladesh. That helps us match the right equipment to the need, and keep the process clear for both buyer and manufacturer.",
+    "Established in 2016, ELCO Trade International is a Dhaka-based trading and procurement company serving Bangladesh's defence and government sectors. The company is an enlisted supplier to the Directorate General of Defence Purchase, Bangladesh Police, Bangladesh Coast Guard and Border Guard Bangladesh. ELCO also represents overseas manufacturers in Bangladesh, connecting their products and expertise with the requirements of institutional buyers.",
+    "ELCO combines commercial expertise with practical knowledge of Bangladesh's defence and public-sector procurement framework. Its work includes assessing institutional requirements, identifying suitable equipment and coordinating engagement between buyers and manufacturers. Through a structured and transparent approach, ELCO supports a clear, well-coordinated procurement process and builds dependable professional relationships with its clients and international principals.",
   ],
 };
 
@@ -301,18 +278,10 @@ export const strengths: Feature[] = [
   },
 ];
 
-/* PLACEHOLDER: functional teams, ready to be swapped for named people. */
-export const team: Feature[] = [
-  { title: "Procurement Desk", description: "Sourcing, negotiation and supplier management", icon: PackageSearch },
-  { title: "Technical Advisory", description: "Specifications, trials and evaluation support", icon: Radar },
-  { title: "Client Relations", description: "Tender coordination and after-sales contact", icon: Handshake },
-];
-
 /* ------------------------------------------------------------------ */
 /* CEO                                                                 */
 /* ------------------------------------------------------------------ */
 
-/* PLACEHOLDER: draft wording. Have the CEO approve or replace it before launch. */
 export const ceo = {
   name: "Muhammad Ruhul Amin",
   designation: "Chief Executive Officer",
@@ -320,19 +289,19 @@ export const ceo = {
   greeting: "Dear partners and customers,",
   sections: [
     {
-      heading: "A simple principle",
-      body: "ELCO Trade International was founded on the belief that the customer's requirement comes first. In our sector that calls for precision, discretion and reliability from the first enquiry to the final delivery.",
+      heading: "Our commitment",
+      body: "ELCO Trade International is guided by a clear principle: our clients' requirements come first. In the defence and security sector, fulfilling that commitment demands precision, discretion and reliability at every stage, from the initial enquiry through to final delivery.",
     },
     {
-      heading: "People and partnerships",
-      body: "Our professionals understand the Bangladesh defence environment, and our principals are respected manufacturers in Europe, the Middle East, Asia and North America. Bringing the two together lets us recommend technology that suits the real operational need.",
+      heading: "Our people and partnerships",
+      body: "Our team brings practical knowledge of Bangladesh's defence environment, supported by relationships with respected manufacturers across Europe, the Middle East, Asia and North America. By connecting these capabilities, we seek to recommend equipment and technology suited to each client's operational requirements.",
     },
     {
       heading: "Looking ahead",
-      body: "We will keep investing in our team, our supplier network and the support we give after delivery. Whether your requirement is large or small, you can expect the same care from us.",
+      body: "We remain committed to developing our team, strengthening our international supplier network and enhancing the support we provide after delivery. Every requirement, regardless of scale, receives our professional attention and care.",
     },
   ],
-  closing: "Thank you for your confidence. I look forward to working with you.",
+  closing: "Thank you for your continued confidence in ELCO Trade International. I look forward to working with you.",
 };
 
 /* ------------------------------------------------------------------ */

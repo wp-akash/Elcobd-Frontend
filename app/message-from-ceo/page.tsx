@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import CeoPortrait from "@/components/CeoPortrait";
+import Image from "next/image";
+import { Quote } from "lucide-react";
 import CtaBanner from "@/components/CtaBanner";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -21,36 +22,41 @@ export default function CeoMessagePage() {
       />
 
       <section className="section">
-        <div className="container-page grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
-          <div>
-            <figure className="mx-auto max-w-md lg:sticky lg:top-28">
-              <CeoPortrait sizes="(min-width: 1024px) 40vw, 28rem" className="aspect-4/5 rounded-3xl" />
-              <figcaption className="pt-5">
-                <span className="block font-display text-2xl font-semibold uppercase">{ceo.name}</span>
-                <span className="text-muted">{ceo.designation}</span>
-              </figcaption>
-            </figure>
-          </div>
+        <div className="container-page grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16 xl:gap-20">
+          <figure className="relative isolate flex flex-col overflow-hidden rounded-3xl bg-linear-to-br from-steel to-navy to-70% p-8 text-white sm:p-10 lg:sticky lg:top-28 lg:min-h-120 lg:self-start">
+            <Image
+              src="/shield-white.svg"
+              alt=""
+              width={320}
+              height={320}
+              className="absolute -right-16 -bottom-16 -z-10 size-80 object-contain opacity-5"
+            />
+            <Quote className="size-12 fill-current text-white/25" strokeWidth={0} aria-hidden="true" />
+            <blockquote className="mt-8 mb-12 font-display text-3xl leading-tight font-semibold text-balance uppercase xl:text-4xl">
+              {ceo.quote}
+            </blockquote>
+            <figcaption className="mt-auto border-t border-white/20 pt-6">
+              <span className="block font-display text-xl font-semibold uppercase">{ceo.name}</span>
+              <span className="mt-1 block text-white/75">{ceo.designation}</span>
+            </figcaption>
+          </figure>
 
           <Reveal>
-            <blockquote className="font-display text-3xl leading-tight font-semibold text-balance uppercase lg:text-4xl">
-              “{ceo.quote}”
-            </blockquote>
-            <div className="mt-10 max-w-2xl text-lg leading-relaxed text-muted">
-              <p className="text-navy">{ceo.greeting}</p>
+            <p className="text-2xl font-medium lg:text-3xl">{ceo.greeting}</p>
+            <div className="mt-8 divide-y divide-line border-y border-line">
               {ceo.sections.map(({ heading, body }) => (
-                <div key={heading} className="mt-8">
-                  <h2 className="text-2xl text-navy">{heading}</h2>
-                  <p className="mt-2">{body}</p>
+                <div key={heading} className="py-8">
+                  <h2 className="text-2xl">{heading}</h2>
+                  <p className="mt-3 text-lg leading-relaxed text-muted">{body}</p>
                 </div>
               ))}
-              <p className="mt-8">{ceo.closing}</p>
             </div>
-            <div className="mt-10 max-w-2xl border-t border-line pt-6">
+            <p className="mt-8 text-lg leading-relaxed">{ceo.closing}</p>
+            <div className="mt-8">
               <p className="text-muted">Sincerely,</p>
               <p className="mt-2 font-display text-2xl font-semibold uppercase">{ceo.name}</p>
-              <p className="mt-1">{ceo.designation}</p>
-              <p className="text-steel">{site.legalName}</p>
+              <p className="mt-1 mb-3">{ceo.designation}</p>
+              <p className="font-medium text-steel">{site.legalName}</p>
             </div>
           </Reveal>
         </div>
