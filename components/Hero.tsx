@@ -57,7 +57,7 @@ export default function Hero() {
           <ButtonLink href={hero.primaryCta.href}>
             {hero.primaryCta.label}
           </ButtonLink>
-          <ProfileButton variant="outline">Company Profile</ProfileButton>
+          {/* <ProfileButton variant="outline">Company Profile</ProfileButton> */}
         </div>
       </div>
     </section>
